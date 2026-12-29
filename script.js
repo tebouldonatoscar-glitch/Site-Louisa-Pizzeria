@@ -64,17 +64,12 @@ if (statut) {
 // Les ciseaux avancent avec le défilement
 const coupe = document.getElementById('coupe');
 if (coupe && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const chute = coupe.querySelector('.chute');
   let attente = 0;
   const avancer = () => {
     attente = 0;
     const p = Math.min(1.12, Math.max(.1, 1.12 - coupe.getBoundingClientRect().top / innerHeight * 1.05));
     coupe.style.setProperty('--p', p);
     coupe.style.setProperty('--a', 3 + 13 * Math.abs(Math.sin(p * 22)));
-    // Le ruban coupé se soulève, puis tombe quand les ciseaux arrivent au bout
-    coupe.style.setProperty('--r', Math.atan(30 * Math.min(1, (p - .1) * 8) / (p * innerWidth)) + 'rad');
-    if (p >= 1.02) chute.classList.add('tombe');
-    else if (p < .92) chute.classList.remove('tombe');
   };
   addEventListener('scroll', () => { attente ||= requestAnimationFrame(avancer); }, { passive: true });
   avancer();
