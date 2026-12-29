@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tebouldonatoscar-glitch.github.io/Site-Louisa-Pizzeria/sitemap.xml
