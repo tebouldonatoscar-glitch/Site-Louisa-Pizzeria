@@ -30,7 +30,7 @@ a{color:inherit;text-underline-offset:4px}
 .nav a:not(.btn,.logo){font-weight:700;text-decoration:none;padding:10px 0}
 .nav a:not(.btn,.logo):hover{text-decoration:underline}
 .art{flex:1;display:grid;grid-template-columns:1fr 1.02fr;align-items:center;gap:clamp(12px,4vw,64px);width:100%;padding-block:8px 20px}
-.art img{width:100%;height:min(58svh,600px);object-fit:contain}
+.art svg{width:100%;height:min(58svh,600px);object-fit:contain}
 .bas{display:grid;grid-template-columns:1fr auto;gap:20px 40px;align-items:end;width:100%;padding-block:0 40px}
 h1{font-size:clamp(30px,3.4vw,46px)}
 .bas p{margin-top:10px;font-weight:500}
@@ -39,8 +39,11 @@ h1{font-size:clamp(30px,3.4vw,46px)}
 .rouge{background:var(--rouge);color:#fff;padding-bottom:clamp(64px,8vw,112px)}
 .coupe{position:relative;overflow-x:clip;height:120px;--p:.55}
 .coupe i{position:absolute;top:59px;height:0;border-top:3px dashed #fff;left:0;right:0}
-.coupe b{position:absolute;top:0;left:0;height:60px;width:calc(var(--p)*100%);background:var(--rose);transform-origin:0 0}
-.coupe svg{position:absolute;top:14px;left:calc(var(--p)*100%);width:124px;height:92px;margin-left:-104px;overflow:visible}
+.coupe{background:linear-gradient(var(--rose) 60px,transparent 0)}
+.ruban{position:absolute;left:0;right:0;top:18px;height:42px;pointer-events:none;background:repeating-linear-gradient(90deg,#fff 0 44px,var(--rouge) 44px 72px,#fff 72px 88px,var(--nuit) 88px 116px)}
+.reste{clip-path:inset(0 0 0 calc(var(--p)*100%))}
+.chute{z-index:3;clip-path:inset(0 calc(100% - var(--p)*100%) 0 0);transform-origin:calc(var(--p)*100%) 100%;transform:rotate(var(--r,1.5deg))}
+.coupe svg{z-index:4;position:absolute;top:14px;left:calc(var(--p)*100%);width:124px;height:92px;margin-left:-104px;overflow:visible}
 .lame{transform-origin:62px 46px;transform:rotate(calc(var(--a,14)*-1deg))}.lame.b{transform:rotate(calc(var(--a,14)*1deg))}
 .deux{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
 .deux img.ph{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50% 50% 0 0}
@@ -127,19 +130,60 @@ p.sobre{margin-top:28px;font-size:15px;max-width:none}
   .nav a:not(.logo){display:none}.nav{justify-content:center;padding-block:10px 0}.nav .logo{margin:0}.nav .logo img{height:64px}
   .hero{min-height:0}
   .art{grid-template-columns:1fr;gap:18px;padding-top:8px}
-  .art .danse{order:-1;height:auto;max-height:24svh}.art .slogan{height:auto;max-height:31svh}
+  .art .danse{order:-1;height:auto;max-height:21svh}.art .slogan{height:auto;max-height:27svh}
   .bas{grid-template-columns:1fr;text-align:center;justify-items:center;padding-top:8px}
   .bas .row{justify-content:center}
   .deux,.boite,.plats,.vins dl div{grid-template-columns:1fr}
   .plats ul{columns:1}.plats img{aspect-ratio:16/10;border-radius:0}
   .vins dl{gap:22px}
   .plats figure{position:static}.plats.large{grid-template-columns:minmax(0,1fr)}
-  .coupe{height:96px}.coupe i{top:47px}.coupe b{height:48px}.coupe svg{width:92px;top:14px;height:68px;margin-left:-78px}
+  .coupe{height:96px;background:linear-gradient(var(--rose) 48px,transparent 0)}.coupe i{top:47px}.ruban{top:16px;height:32px}.coupe svg{width:92px;top:14px;height:68px;margin-left:-78px}
   footer img{flex:none;margin-right:40%}
   .faits li{grid-template-columns:140px 1fr}
   body{padding-bottom:68px}
-  .barre{position:fixed;inset:auto 0 0;z-index:9;display:grid;grid-template-columns:1.3fr 1.3fr 1fr;background:#fff;color:var(--vert)}
-  .barre a{display:grid;place-items:center;min-height:64px;font-weight:700;text-decoration:none}
+  .barre{position:fixed;inset:auto 0 0;z-index:9;display:grid;grid-template-columns:1.2fr 1.2fr 1fr;align-items:center;padding:8px;background:#fff;color:var(--vert);transition:transform .25s}
+  .barre.cachee{transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility 0s .25s}
+  .barre a{display:grid;place-items:center;min-height:48px;border-radius:999px;font-weight:700;text-decoration:none}
   .barre a:first-child{background:var(--rouge);color:#fff}
 }
+/* Store de l'accueil : une lame par rayure */
+.store.lames{background:none;position:relative;overflow-x:clip}
+.lames i{position:absolute;top:0;left:calc(var(--n)*88px + 22px);width:44px;height:46px;border-radius:0 0 22px 22px;background:var(--rouge);transform-origin:50% 0;scale:1 var(--s,1);transition:scale .3s cubic-bezier(.3,1.6,.5,1)}
+
+/* Animations */
+.slogan path,.danse path{transform-box:fill-box;transform-origin:50% 50%}
+.danse .bras{transform-origin:85% 100%}
+@media(prefers-reduced-motion:no-preference){
+  .lames i{animation:derouler .55s cubic-bezier(.3,1.5,.5,1) calc(var(--n)*22ms) backwards}
+  .danse{animation:bondir .95s .15s backwards}
+  .slogan path{animation:poser .5s cubic-bezier(.3,1.5,.5,1) backwards}
+  .slogan .m1{--t:-9deg;animation-delay:.35s}.slogan .m2{--t:7deg;animation-delay:.48s}.slogan .m3{--t:-14deg;animation-delay:.61s}
+  .slogan .m4{--t:-6deg;animation-delay:.72s}.slogan .m5{--t:14deg;animation-delay:.85s}.slogan .m6{--t:5deg;animation-delay:.95s}
+  .slogan .coeur{animation:eclore .45s cubic-bezier(.3,1.8,.5,1) 1.25s backwards,battre 3.6s 2.4s infinite}
+  .slogan .rayons{animation:eclore .5s ease-out 1.4s backwards,rayonner 3.6s 2.4s infinite}
+  .danse .part{animation:sauter .8s 1.05s}
+  .danse .bras{animation:lancer .8s 1.05s}
+  .danse .eclats{animation:eclore .4s cubic-bezier(.3,1.8,.5,1) 1.4s backwards}
+  .danse.encore .part{animation:sauter2 .8s}.danse.encore .bras{animation:lancer2 .8s}.danse.encore .eclats{animation:eclore2 .5s .3s backwards}
+  .hors path{animation-play-state:paused!important}
+  .chute.tombe{animation:tomber 1.1s cubic-bezier(.45,0,.9,.6) forwards}
+}
+@keyframes derouler{from{transform:translateY(-105%)}}
+@keyframes bondir{
+  0%{transform:translate(75%,22%) rotate(16deg);opacity:0;animation-timing-function:cubic-bezier(.2,.6,.4,1)}
+  15%{opacity:1}
+  50%{transform:translate(12%,-13%) rotate(-7deg);animation-timing-function:cubic-bezier(.5,0,.9,.6)}
+  75%{transform:translateY(3%) scale(1.05,.94);animation-timing-function:ease-out}
+  100%{transform:none}
+}
+@keyframes poser{from{transform:translateY(-70px) rotate(var(--t));opacity:0}}
+@keyframes eclore{from{transform:scale(0)}}
+@keyframes eclore2{from{transform:scale(0)}}
+@keyframes battre{0%,22%,100%{transform:none}5%{transform:scale(1.14)}10%{transform:scale(.98)}15%{transform:scale(1.09)}}
+@keyframes rayonner{0%,30%,100%{transform:none}8%{transform:scale(1.07)}18%{transform:scale(1.04)}}
+@keyframes sauter{0%,100%{transform:none}25%{transform:translateY(8%)}55%{transform:translateY(-34%) rotate(-16deg)}80%{transform:translateY(6%) rotate(3deg)}}
+@keyframes sauter2{0%,100%{transform:none}25%{transform:translateY(8%)}55%{transform:translateY(-34%) rotate(-16deg)}80%{transform:translateY(6%) rotate(3deg)}}
+@keyframes lancer{0%,100%{transform:none}25%{transform:rotate(-2deg)}55%{transform:rotate(5deg)}80%{transform:rotate(-1deg)}}
+@keyframes lancer2{0%,100%{transform:none}25%{transform:rotate(-2deg)}55%{transform:rotate(5deg)}80%{transform:rotate(-1deg)}}
+@keyframes tomber{from{transform:rotate(var(--r,0deg));opacity:1}80%{opacity:1}to{transform:translateY(520px) rotate(-9deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

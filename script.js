@@ -64,13 +64,45 @@ if (statut) {
 // Les ciseaux avancent avec le défilement
 const coupe = document.getElementById('coupe');
 if (coupe && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const chute = coupe.querySelector('.chute');
   let attente = 0;
   const avancer = () => {
     attente = 0;
     const p = Math.min(1.12, Math.max(.1, 1.12 - coupe.getBoundingClientRect().top / innerHeight * 1.05));
     coupe.style.setProperty('--p', p);
     coupe.style.setProperty('--a', 3 + 13 * Math.abs(Math.sin(p * 22)));
+    // Le ruban coupé se soulève, puis tombe quand les ciseaux arrivent au bout
+    coupe.style.setProperty('--r', Math.atan(30 * Math.min(1, (p - .1) * 8) / (p * innerWidth)) + 'rad');
+    if (p >= 1.02) chute.classList.add('tombe');
+    else if (p < .92) chute.classList.remove('tombe');
   };
   addEventListener('scroll', () => { attente ||= requestAnimationFrame(avancer); }, { passive: true });
   avancer();
+}
+
+// Accueil : la danseuse relance sa part au survol ou au toucher
+const danse = document.querySelector('.danse');
+if (danse) {
+  const relancer = () => {
+    danse.classList.remove('encore');
+    void danse.getBoundingClientRect();
+    danse.classList.add('encore');
+  };
+  danse.addEventListener('pointerenter', relancer);
+  danse.addEventListener('click', relancer);
+
+  // Les rayures du store s'étirent sous la souris
+  const store = document.querySelector('.lames');
+  const lames = [...store.children];
+  const etirer = x => lames.forEach((l, i) =>
+    l.style.setProperty('--s', x === null ? 1 : 1 + .45 * Math.max(0, 1 - Math.abs(x - i * 88 - 44) / 200)));
+  store.addEventListener('pointermove', e => etirer(e.clientX));
+  store.addEventListener('pointerleave', () => etirer(null));
+
+  // Le cœur s'arrête hors de l'écran ; la barre mobile s'efface quand les mêmes boutons sont visibles
+  const art = document.querySelector('.art');
+  new IntersectionObserver(([e]) => art.classList.toggle('hors', !e.isIntersecting)).observe(art);
+  const barre = document.querySelector('.barre');
+  new IntersectionObserver(([e]) => barre.classList.toggle('cachee', e.isIntersecting), { threshold: .5 })
+    .observe(document.getElementById('actions'));
 }
