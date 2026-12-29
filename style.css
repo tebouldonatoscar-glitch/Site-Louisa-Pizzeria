@@ -24,7 +24,7 @@ a{color:inherit;text-underline-offset:4px}
 .store{height:46px;background:radial-gradient(circle at 50% 24px,var(--rouge) 21.5px,transparent 22px) 0 0/88px 46px repeat-x,linear-gradient(90deg,transparent 22px,var(--rouge) 22px 66px,transparent 66px) 0 0/88px 24px repeat-x}
 
 /* Accueil */
-.hero{min-height:min(100svh,980px);display:flex;flex-direction:column}
+.hero{overflow-x:clip;min-height:min(100svh,980px);display:flex;flex-direction:column}
 .nav{display:flex;align-items:center;gap:28px;padding-block:14px;width:100%}
 .nav .logo{margin-right:auto}.nav .logo img{height:76px;width:auto}
 .nav a:not(.btn,.logo){font-weight:700;text-decoration:none;padding:10px 0}
@@ -94,13 +94,11 @@ details dt{font-weight:700}details dd{margin:0}
 .vins dt{font:400 clamp(42px,5.6vw,76px)/1 var(--titre);color:var(--vert)}
 .vins dd{margin:0;font-size:clamp(18px,1.6vw,22px);font-weight:500}
 
-/* Emporter : rayures des boîtes */
-.boites{padding-block:clamp(56px,7vw,96px);background:repeating-linear-gradient(90deg,var(--rose) 0 44px,var(--rouge) 44px 72px,var(--rose) 72px 88px,var(--nuit) 88px 116px)}
-.boite{background:#fff;display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
-.boite img{width:100%;height:100%;object-fit:cover;min-height:280px}
-.boite div.t{padding:clamp(28px,5vw,64px)}
-.boite p{margin:18px 0 28px}
-.boite .btn{padding-inline:20px}
+/* Emporter : les boîtes portent seules les rayures, le bas de la photo est découpé comme le store */
+.boites{background:#fff;padding-block:clamp(64px,8vw,112px)}
+.boite{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);align-items:center}
+.boite img{order:1;width:100%;aspect-ratio:588/398;object-fit:cover;object-position:50% 0;--f:22px;-webkit-mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--f)) no-repeat,radial-gradient(circle at 50% 0,#000 calc(var(--f) - .5px),transparent var(--f)) 0 100%/calc(var(--f)*2) var(--f) round no-repeat;mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - var(--f)) no-repeat,radial-gradient(circle at 50% 0,#000 calc(var(--f) - .5px),transparent var(--f)) 0 100%/calc(var(--f)*2) var(--f) round no-repeat}
+.boite p{font-size:19px;margin:18px 0 32px}
 
 /* Lieu : carrelage vert de la façade */
 .lieu{color:#fff;padding-block:clamp(64px,8vw,112px) 48px;background-color:var(--vert)}
@@ -131,6 +129,7 @@ p.sobre{margin-top:28px;font-size:15px;max-width:none}
   .bas{grid-template-columns:1fr;text-align:center;justify-items:center;padding-top:8px}
   .bas .row{justify-content:center}
   .deux,.boite,.plats,.vins dl div{grid-template-columns:1fr}
+  .boite img{order:0}
   .plats ul{columns:1}.plats img{aspect-ratio:16/10;border-radius:0}
   .vins dl{gap:22px}
   .plats figure{position:static}.plats.large{grid-template-columns:minmax(0,1fr)}
