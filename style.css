@@ -59,7 +59,7 @@ h1{font-size:clamp(30px,3.4vw,46px)}
 .plats figure{margin:0}
 .plats ul{list-style:none;margin:0;padding:0;columns:2;column-gap:48px}
 .plats .titre{grid-column:1/-1;margin:0;font:400 38px/1 var(--titre)}
-.js .plats .titre{display:none}
+.plats{position:relative}.js .plats .titre{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .js .plats[hidden]{display:none}
 .plats+.plats{margin-top:64px}.js .plats+.plats{margin-top:0}
 .plats figure{position:sticky;top:32px}
@@ -107,11 +107,11 @@ details dt{font-weight:700}details dd{margin:0}
 .lieu .btn.line:hover{background:#fff;color:var(--vert)}
 footer{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:72px;font-size:16px}
 footer span{margin-right:auto}
-.sobre{margin-top:28px;font-size:15px;opacity:.85;max-width:none}
+p.sobre{margin-top:28px;font-size:15px;max-width:none}
 
 /* Mentions légales */
 .legal{padding-block:40px 96px}.legal h1{font-size:clamp(40px,5.6vw,72px);margin:32px 0 48px}
-.legal h2{font-size:30px;margin:36px 0 10px}
+.legal h2{font-size:30px;margin:36px 0 10px}.legal p+p{margin-top:12px}.legal .btn{margin-top:32px}
 .vins .btn{margin-top:44px}
 
 /* Barre mobile */
